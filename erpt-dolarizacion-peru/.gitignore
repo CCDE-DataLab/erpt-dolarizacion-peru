@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+*.egg-info/
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+
+# Editores
+.vscode/
+.idea/
+
+# Secretos
+.env
+
+# Datos: se versionan raw/interim/processed salvo archivos muy pesados
+data/**/*.parquet
+data/**/*.zip
+data/**/*.dta
+# PDFs: se versionan; si alguno pesa más de ~20 MB, agrégalo aquí por nombre
+
+# Resultados intermedios pesados
+resultados/modelos/*.pkl
+resultados/modelos/*.joblib
+
+# LaTeX auxiliares
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.bbl
+paper/*.blg
+paper/*.synctex.gz
+paper/*.toc
