@@ -18,7 +18,6 @@ Formato: `- [ ] tarea — responsable — fecha límite`. Marca con `[x]` al ter
 
 - [ ] Descargar series del BCRP a `data/raw/` con `src/erpt/datos.py`, comprobando que cada columna corresponda a su código
 - [ ] Verificar la cobertura del IPM por origen en 2001-2013 y los meses desde 2014 — por asignar
-- [ ] Revisar el CSV del IPM por origen de 1996-1998 (base 1990) y subirlo al repositorio — Topacio
 - [ ] Recolectar el IPM por origen desde 2014 (base dic-2013) — por asignar
 - [ ] Recolectar el IPM por origen, 1999-2013 (base 1994), usando números índice y no variaciones con un decimal — por asignar
 - [ ] Comprobar cada mes contra el IPM general y empalmar las tres bases en dic-1998 y dic-2013 — por asignar
@@ -40,3 +39,4 @@ Formato: `- [ ] tarea — responsable — fecha límite`. Marca con `[x]` al ter
 - [x] Identificar los códigos BCRP de las series y anotarlos en `ia/contexto.md` (2026-12-29)
 - [x] Comprobar la moneda del índice de precios de importaciones del BCRP: está en dólares (2026-12-29)
 - [x] Confirmar que existe IPM por origen desde antes de 1996 (2026-12-29)
+- [x] Recolectar, revisar y subir el IPM por origen de 1996-1998 a `data/interim/ipm_origen_1996_1998.csv` (2026-12-29)
