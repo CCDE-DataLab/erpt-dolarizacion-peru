@@ -60,7 +60,7 @@ Catálogo: https://estadisticas.bcrp.gob.pe/estadisticas/series/
   Usarlo después del IPM importado contaría dos veces los importados. BCRPData solo publica sus variaciones; al encadenarlas se
   recupera el índice oficial (dic-2021: 125.434, igual al que publica SUNAT).
 - **Cambio de canasta del IPM.** El peso de los importados pasa de 8.55% (base 1990) a 21.67% (base 1994). El empalme iguala niveles, no composición:
-  el cambio cae alrededor de 1997, antes de las metas de inflación, y podría confundirse con un cambio en el ERPT.
+  con el empalme en dic-1998, el cambio cae en ene-1999, antes de las metas de inflación, y podría confundirse con un cambio en el ERPT.
 - **Redondeo del IPM por origen.** Los cuadros de variaciones de 1997-2000 tienen un solo decimal. Preferir los números índice y usar las variaciones solo como control.
 - **Dolarización.** `PN00511MM` usa el tipo de cambio corriente. En octubre de 2021 bajó 0.82 puntos, pero solo 0.15 a tipo de cambio constante.
   Versión constante: `100 × (1 − PN00496MM / PN00505MM)`.
@@ -69,7 +69,7 @@ Catálogo: https://estadisticas.bcrp.gob.pe/estadisticas/series/
 ### Construcción de los precios mayoristas
 
 1. Recolectar del INEI el IPM de origen nacional y el de origen importado, sin modificarlos, en `data/raw/`.
-2. Empalmar las tres bases (1990, 1994 y dic-2013): multiplicar la serie antigua por (índice nuevo / índice antiguo) en un mes común. Conserva las variaciones de cada tramo. De la base 1994 a la nueva, el mes común es dic-2013; de la 1990 a la 1994, un mes desde feb-1997 (por definir).
+2. Empalmar las tres bases (1990, 1994 y dic-2013): multiplicar la serie antigua por (índice nuevo / índice antiguo) en un mes común. Conserva las variaciones de cada tramo. Meses de empalme: **dic-1998** (base 1990 a 1994) y **dic-2013** (base 1994 a dic-2013). El INEI usó la base 1990 hasta dic-1998 y la 1994 desde ene-1999. Índices de dic-1998 con base 1994: nacional 142.55, importado 138.88, general 141.76.
 3. Comprobar cada mes contra el IPM general de la misma base: `w_nac × nacional + w_imp × importado ≈ general`. Pesos: 0.9145 y 0.0855 (1990, calculados); 0.7833 y 0.2167 (1994); 0.7592 y 0.2408 (dic-2013).
 4. Transformar a log × 100 (proyecciones locales) o a variación mensual (VAR).
 5. Cadena: tipo de cambio → IPM importado → IPM nacional → IPC.
@@ -83,7 +83,9 @@ Revisado el 2026-12-29. No se encontró una descarga única: la serie se arma co
 | Periodo | Qué hay | Precisión | Estado |
 |---|---|---|---|
 | ene-1992 a may-1997 | índice general y sectores por origen, sin total por origen (base 1990) | 4 decimales | verificado (LIB0170) |
-| mar-1996 a mar-1998 | índices de productos nacionales e importados (base 1990) | 4 decimales | verificado (Lib0135) |
+| mar-1996 a dic-1998 | índices de productos nacionales e importados (base 1990) | 4 decimales | verificado (Lib0135 y Lib0144) |
+| ene-1995 a dic-1998 | índice general (base 1990) | 6 decimales | verificado (Lib0144) |
+| dic-1998 a feb-1999 | índices por origen (base 1994) | 2 decimales | verificado (Lib0145 y Lib0146) |
 | feb-1997 a dic-2000 | variaciones por origen (base 1994); índices de nov-2000 y dic-2000 en otro cuadro | 1 decimal; índices con 2 | verificado en boletines de feb-1999 y dic-2000 |
 | 2001 a 2013 | boletines con variaciones por origen (base 1994) | por verificar | solo se vieron índices de contenido |
 | desde 2014 | índices por origen (base dic-2013) | 4 decimales | verificado en el boletín de ene-2025; faltan los demás meses |
@@ -94,6 +96,8 @@ Revisado el 2026-12-29. No se encontró una descarga única: la serie se arma co
 
 Fuentes: [LIB0170, 1992-1997](http://proyectos.inei.gob.pe/web/biblioineipub/bancopub/Est/LIB0170/N105/iecss021.htm) ·
 Lib0135: [nacionales](http://proyectos.inei.gob.pe/web/biblioineipub/bancopub/Est/Lib0135/ipm22.htm) e [importados](http://proyectos.inei.gob.pe/web/biblioineipub/bancopub/Est/Lib0135/ipm23.htm) ·
+Lib0144: [general](http://proyectos.inei.gob.pe/web/biblioineipub/bancopub/Est/Lib0144/ipm17.htm), [nacionales](http://proyectos.inei.gob.pe/web/biblioineipub/bancopub/Est/Lib0144/ipm22.htm) e [importados](http://proyectos.inei.gob.pe/web/biblioineipub/bancopub/Est/Lib0144/ipm23.htm) ·
+[Lib0145, dic-1998 con base 1994](http://proyectos.inei.gob.pe/web/biblioineipub/bancopub/Est/Lib0145/ipm27.htm) ·
 Lib0146: [nacionales](http://proyectos.inei.gob.pe/web/biblioineipub/bancopub/Est/Lib0146/ipm22.htm) e [importados](http://proyectos.inei.gob.pe/web/biblioineipub/bancopub/Est/Lib0146/ipm23.htm) ·
 [Boletín dic-2000](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib0401/Libro.pdf) ·
 [Boletín ene-2025](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1728/Libro58.pdf)
@@ -103,6 +107,7 @@ Lib0146: [nacionales](http://proyectos.inei.gob.pe/web/biblioineipub/bancopub/Es
 - 2026-12-07: Se crea la estructura del repositorio. Idioma del proyecto: español.
 - 2026-12-29 (Topacio; por conversar con Piero): los precios de importación de la primera etapa se miden con el IPM de productos importados del INEI, en soles. El índice del BCRP en dólares queda como control de precios externos.
 - 2026-12-29 (Topacio; por conversar con Piero): los precios al por mayor se miden con el IPM de productos nacionales, para no contar dos veces los importados.
+- 2026-12-29 (Topacio; por conversar con Piero): los tramos del IPM por origen se empalman en dic-1998 y dic-2013.
 
 ## Decisiones pendientes (para discutir con Piero)
 
@@ -113,7 +118,7 @@ Propuestas, no acuerdos. Al decidir cada punto, pasarlo a "Decisiones tomadas" c
 - **Qué se decide:** ratificar el uso del IPM importado y el IPM nacional del INEI.
 - **Por qué importa:** define las dos primeras etapas del traspaso. El índice del BCRP está en dólares y el IPM general incluye importados.
 - **Propuesta:** ratificar. Winkelried también usa los índices mayoristas del INEI por origen.
-- **Riesgo:** hay datos desde antes de 1996, pero falta verificar 2001-2013 y los meses desde 2014. Además, la canasta cambia alrededor de 1997. Si queda un vacío, acortar la muestra solo en los modelos con cadena de precios y mantener la muestra completa para el IPC.
+- **Riesgo:** hay datos desde antes de 1996, pero falta verificar 2001-2013 y los meses desde 2014. Además, la canasta cambia en ene-1999 con el empalme elegido. Si queda un vacío, acortar la muestra solo en los modelos con cadena de precios y mantener la muestra completa para el IPC.
 
 ### 2. Qué dolarización usar
 
@@ -151,8 +156,8 @@ Propuestas, no acuerdos. Al decidir cada punto, pasarlo a "Decisiones tomadas" c
 
 - **Qué se decide:** fecha de inicio de la muestra.
 - **Por qué importa:** empezar en 2003, como el ejemplo del README, impide probar H1. Con las series actuales el inicio común es ene-1996 y deja 72 meses antes de las metas.
-- **Pregunta adicional:** empezar en ene-1996 o en feb-1997, cuando ya hay variaciones del IPM por origen con base 1994 y se evita el cambio de canasta.
-- **Propuesta:** ene-1996 a la última fecha común como muestra principal y desde feb-1997 como robustez, con la tasa interbancaria en lugar de la de referencia. Revisar los meses atípicos (p. ej., 2008-2009 y 2020-2021).
+- **Pregunta adicional:** empezar en ene-1996 o en feb-1997, cuando ya hay variaciones del IPM por origen con base 1994 y se puede evitar el cambio de canasta usando solo esa base.
+- **Propuesta:** ene-1996 a la última fecha común como muestra principal y desde feb-1997, solo con base 1994, como robustez, con la tasa interbancaria en lugar de la de referencia. Revisar los meses atípicos (p. ej., 2008-2009 y 2020-2021).
 
 ### 8. Actividad económica
 
