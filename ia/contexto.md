@@ -37,8 +37,8 @@ Códigos, unidades y cobertura consultados en BCRPData el 2026-12-29.
 | IPC Lima Metropolitana | BCRP/INEI | `PN38705PM` | índice dic-2021 = 100 | ene-1991 a nov-2026 | verificado |
 | IPC subyacente | BCRP | `PN38708PM` | índice dic-2021 = 100 | ene-1992 a nov-2026 | verificado |
 | IPM general | BCRP/INEI | `PN01286PM` | var. % mensual | feb-1992 a nov-2026 | verificado; solo para control de calidad |
-| IPM de productos importados (en soles) | INEI | no está en BCRPData | índice (bases 1990, 1994 y dic-2013) | desde ene-1992; ver "Cobertura del IPM por origen" | recolectado, ene-1996 a nov-2026 |
-| IPM de productos nacionales | INEI | no está en BCRPData | índice (bases 1990, 1994 y dic-2013) | desde ene-1992; ver "Cobertura del IPM por origen" | recolectado, ene-1996 a nov-2026 |
+| IPM de productos importados (en soles) | INEI | no está en BCRPData | índice (bases 1990, 1994 y dic-2013) | desde ene-1992; ver "Cobertura del IPM por origen" | listo, ene-1996 a nov-2026, en `data/processed/ipm_origen_empalmado.csv` |
+| IPM de productos nacionales | INEI | no está en BCRPData | índice (bases 1990, 1994 y dic-2013) | desde ene-1992; ver "Cobertura del IPM por origen" | listo, ene-1996 a nov-2026, en `data/processed/ipm_origen_empalmado.csv` |
 | Índice de precios de importaciones, **en dólares** | BCRP | `PN38919BM` | índice 2007 = 100 | ene-1996 a oct-2026 | verificado; control de precios externos |
 | Dolarización del crédito, tipo de cambio corriente | BCRP | `PN00511MM` | % | ene-1992 a nov-2026 | verificado |
 | Crédito en moneda nacional | BCRP | `PN00496MM` | millones S/ | usada desde ene-1996 | verificado |
@@ -93,6 +93,8 @@ Revisado el 2026-12-29. No se encontró una descarga única: la serie se arma co
 - **Ene-1996 y feb-1996:** el total por origen se calcula con los sectores. Importado = 0.08934 × agropecuario + 0.91066 × manufactura (pesos despejados de meses publicados). El nacional se despeja del índice general. El método reproduce los índices publicados de mar-1996.
 - **Control:** en ene-2025, 0.7592 × 134.8218 + 0.2408 × 119.5515 = 131.145, frente a un índice general de 131.1445.
 - **Archivos:** `data/interim/ipm_origen_1996_1998.csv` (base 1990; ene-1996 y feb-1996 calculados), `data/interim/ipm_origen_1998_2013.csv` (base 1994, todo publicado) y `data/interim/ipm_origen_2013_2026.csv` (base dic-2013, todo publicado). Cada fila incluye su fuente y el control contra el IPM general.
+- **Serie para estimar:** `data/processed/ipm_origen_empalmado.csv` (371 meses, ene-1996 a nov-2026, dic-2013 = 100). Se genera con `python -m src.erpt.ipm` desde la raíz del repositorio, que también dibuja la figura en `resultados/figuras/`. El empalme no cambia las variaciones mensuales.
+- **Mes atípico:** en feb-1999 el IPM importado sube 3.8%, la mayor variación de la serie. Es un dato publicado con base 1994, no un efecto del empalme.
 - **Empalme de 2013:** el INEI publicó feb-2012 a dic-2013 recalculado con la base dic-2013. Reescalar la base 1994 para que dic-2013 = 100 reproduce esos 23 meses (diferencia máxima menor que 0.0001).
 
 Fuentes: [LIB0170, 1992-1997](http://proyectos.inei.gob.pe/web/biblioineipub/bancopub/Est/LIB0170/N105/iecss021.htm) ·
