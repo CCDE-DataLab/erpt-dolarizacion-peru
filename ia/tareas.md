@@ -17,7 +17,6 @@ Formato: `- [ ] tarea — responsable — fecha límite`. Marca con `[x]` al ter
 ## Semana 2 (tentativo): datos
 
 - [ ] Descargar series del BCRP a `data/raw/` con `src/erpt/datos.py`, comprobando que cada columna corresponda a su código
-- [ ] Empalmar las tres bases del IPM por origen en dic-1998 y dic-2013, revisar la serie unida y subirla — Topacio
 - [ ] Construir la dolarización del crédito a tipo de cambio constante — por asignar
 - [ ] Limpieza, desestacionalización y transformaciones a `data/processed/`
 - [ ] Gráficos descriptivos: tipo de cambio, inflación, dolarización
@@ -39,3 +38,4 @@ Formato: `- [ ] tarea — responsable — fecha límite`. Marca con `[x]` al ter
 - [x] Recolectar, revisar y subir el IPM por origen de 1996-1998 a `data/interim/ipm_origen_1996_1998.csv` (2026-12-29)
 - [x] Recolectar, revisar y subir el IPM por origen de dic-2013 a nov-2026 a `data/interim/ipm_origen_2013_2026.csv` (2026-12-29)
 - [x] Recolectar, revisar y subir el IPM por origen de dic-1998 a dic-2013 a `data/interim/ipm_origen_1998_2013.csv` (2026-12-29)
+- [x] Empalmar el IPM por origen (ene-1996 a nov-2026), revisarlo y subirlo a `data/processed/ipm_origen_empalmado.csv`, con el script `src/erpt/ipm.py` (2026-12-29)
