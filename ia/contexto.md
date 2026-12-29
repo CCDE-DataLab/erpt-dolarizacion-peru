@@ -26,24 +26,124 @@ previo y posterior a la adopción de **metas explícitas de inflación** (BCRP, 
 | Proyecciones locales (LP) | Respuestas al impulso robustas, interacción con dolarización y estados | Jordà (2005) |
 | VAR recursivo (benchmark) | Cadena de distribución de precios: importados → mayoristas → consumidor | McCarthy (2000) |
 
-## Datos (BCRP / INEI) — códigos por verificar en BCRPData
+## Datos (BCRP / INEI)
 
-| Variable | Fuente | Código BCRP | Estado |
-|---|---|---|---|
-| Tipo de cambio interbancario (S/ por US$), mensual | BCRP | por verificar | pendiente |
-| IPC Lima Metropolitana (índice) | BCRP/INEI | por verificar | pendiente |
-| IPC subyacente | BCRP | por verificar | pendiente |
-| Índice de precios al por mayor | BCRP/INEI | por verificar | pendiente |
-| Índice de precios de importaciones | BCRP | por verificar | pendiente |
-| Coeficiente de dolarización del crédito / liquidez | BCRP | por verificar | pendiente |
-| Tasa de referencia / tasa interbancaria | BCRP | por verificar | pendiente |
-| Brecha del producto o PBI mensual | BCRP/INEI | por verificar | pendiente |
+Códigos, unidades y cobertura consultados en BCRPData el 2026-12-29.
 
-Buscar los códigos en https://estadisticas.bcrp.gob.pe/estadisticas/series/ y anotarlos aquí.
+| Variable | Fuente | Código BCRP | Unidad | Cobertura | Estado |
+|---|---|---|---|---|---|
+| Tipo de cambio interbancario, promedio del periodo | BCRP | `PN01207PM` | S/ por US$ | ene-1995 a nov-2026 | verificado |
+| Tipo de cambio interbancario, fin de periodo | BCRP | `PN01216PM` | S/ por US$ | ene-1995 a nov-2026 | verificado |
+| IPC Lima Metropolitana | BCRP/INEI | `PN38705PM` | índice dic-2021 = 100 | ene-1991 a nov-2026 | verificado |
+| IPC subyacente | BCRP | `PN38708PM` | índice dic-2021 = 100 | ene-1992 a nov-2026 | verificado |
+| IPM general | BCRP/INEI | `PN01286PM` | var. % mensual | feb-1992 a nov-2026 | verificado; solo para control de calidad |
+| IPM de productos importados (en soles) | INEI | no está en BCRPData | índice (bases 1994 y dic-2013) | por verificar | pendiente de recolectar |
+| IPM de productos nacionales | INEI | no está en BCRPData | índice (bases 1994 y dic-2013) | por verificar | pendiente de recolectar |
+| Índice de precios de importaciones, **en dólares** | BCRP | `PN38919BM` | índice 2007 = 100 | ene-1996 a oct-2026 | verificado; control de precios externos |
+| Dolarización del crédito, tipo de cambio corriente | BCRP | `PN00511MM` | % | ene-1992 a nov-2026 | verificado |
+| Crédito en moneda nacional | BCRP | `PN00496MM` | millones S/ | usada desde ene-1996 | verificado |
+| Crédito total a tipo de cambio constante | BCRP | `PN00505MM` | millones S/ | usada desde ene-1996 | verificado |
+| Dolarización de la liquidez, tipo de cambio corriente | BCRP | `PN00025MM` | % | ene-1992 a nov-2026 | verificado |
+| Tasa interbancaria en soles | BCRP | `PN07819NM` | % anual | oct-1995 a nov-2026 | verificado |
+| Tasa de referencia | BCRP | `PD04722MM` | % anual | sep-2003 a dic-2026 | verificado |
+| PBI mensual | BCRP/INEI | `PN01770AM` | índice 2007 = 100 | ene-1994 a oct-2026 | verificado |
+| PBI mensual desestacionalizado | BCRP | `PN01773AM` | índice 2007 = 100 | ene-2003 a oct-2026 | verificado |
+
+Catálogo: https://estadisticas.bcrp.gob.pe/estadisticas/series/
+
+### Advertencias sobre los datos
+
+- **Precios de importaciones.** `PN38919BM` está en dólares: valor FOB en US$ (`PN38718BM`) entre volumen (`PN38728BM`) reproduce su
+  variación a 12 meses en 1997-2026 (358 meses; error medio 0.05 puntos; correlación 0.9998). En soles, el error medio es 5.24 puntos.
+  No multiplicarlo por el tipo de cambio para medir la primera etapa: eso acerca el traspaso a 100% por construcción.
+- **IPM general.** Mezcla bienes nacionales e importados (75.92% y 24.08% de la canasta, base dic-2013; 78.33% y 21.67%, base 1994).
+  Usarlo después del IPM importado contaría dos veces los importados. BCRPData solo publica sus variaciones; al encadenarlas se
+  recupera el índice oficial (dic-2021: 125.434, igual al que publica SUNAT).
+- **Dolarización.** `PN00511MM` usa el tipo de cambio corriente. En octubre de 2021 bajó 0.82 puntos, pero solo 0.15 a tipo de cambio constante.
+  Versión constante: `100 × (1 − PN00496MM / PN00505MM)`.
+- **Tasa de referencia y PBI desestacionalizado.** Empiezan en 2003: no sirven para comparar con el periodo previo a 2002.
+
+### Construcción de los precios mayoristas
+
+1. Recolectar del INEI el IPM de origen nacional y el de origen importado, sin modificarlos, en `data/raw/`.
+2. Empalmar en dic-2013: multiplicar la base 1994 por (índice nuevo de dic-2013 / índice antiguo de dic-2013). Conserva las variaciones de cada tramo.
+3. Comprobar desde 2014 (índices dic-2013 = 100): `0.7592 × nacional + 0.2408 × importado ≈ IPM general`.
+4. Transformar a log × 100 (proyecciones locales) o a variación mensual (VAR).
+5. Cadena: tipo de cambio → IPM importado → IPM nacional → IPC.
+
+Si solo se consigue el IPM importado, despejar el nacional con la fórmula del paso 3 y los pesos de cada base.
 
 ## Decisiones tomadas
 
 - 2026-12-07: Se crea la estructura del repositorio. Idioma del proyecto: español.
+- 2026-12-29 (Topacio; por conversar con Piero): los precios de importación de la primera etapa se miden con el IPM de productos importados del INEI, en soles. El índice del BCRP en dólares queda como control de precios externos.
+- 2026-12-29 (Topacio; por conversar con Piero): los precios al por mayor se miden con el IPM de productos nacionales, para no contar dos veces los importados.
+
+## Decisiones pendientes (para discutir con Piero)
+
+Propuestas, no acuerdos. Al decidir cada punto, pasarlo a "Decisiones tomadas" con la fecha. Los resultados de otros estudios se leyeron en extractos: por verificar en el texto completo.
+
+### 1. Precios de importación y al por mayor
+
+- **Qué se decide:** ratificar el uso del IPM importado y el IPM nacional del INEI.
+- **Por qué importa:** define las dos primeras etapas del traspaso. El índice del BCRP está en dólares y el IPM general incluye importados.
+- **Propuesta:** ratificar. Winkelried también usa los índices mayoristas del INEI por origen.
+- **Riesgo:** falta confirmar que ambas series estén disponibles desde 1996. Si no lo están, acortar la muestra solo en los modelos con cadena de precios y mantener la muestra completa para el IPC.
+
+### 2. Qué dolarización usar
+
+- **Qué se decide:** crédito o depósitos/liquidez.
+- **Por qué importa:** miden canales distintos. El crédito capta deudas en dólares (hojas de balance), con efecto ambiguo sobre el ERPT según `literatura/canales.md`. Los depósitos captan en qué moneda se ahorra.
+- **Propuesta:** crédito como medida principal, porque H2 menciona hojas de balance, y liquidez como robustez.
+- **A considerar:** Notte (2026), para América Latina, usa depósitos. Además, H2 menciona "precios en dólares", que ninguna de las dos mide. Posible indicador: `PN40410PM` (IPC de rubros vinculados a tipo de cambio, IPM y cotizaciones, desde ene-2001).
+
+### 3. Dolarización a tipo de cambio corriente o constante
+
+- **Qué se decide:** con qué tipo de cambio se valoran los saldos en dólares.
+- **Por qué importa:** a tipo de cambio corriente, una depreciación sube el coeficiente aunque nadie pida más crédito en dólares, y la variable que explica el ERPT contendría el propio choque. Entre dic-2012 y dic-2015 el coeficiente corriente bajó 12 puntos (42.5% a 30.3%) y el constante 19 (49.3% a 30.0%).
+- **Propuesta:** tipo de cambio constante, rezagado un mes (`src/erpt/modelos.py` ya rezaga la interacción). Reportar el corriente como robustez.
+
+### 4. Cómo medir H1
+
+- **Qué se decide:** si H1 se prueba solo con el corte de enero de 2002 o también con el nivel de inflación.
+- **Por qué importa:** Winkelried encuentra que el traspaso ya había bajado antes de 2002 y lo atribuye a la inflación baja. Con un solo corte se podría atribuir a las metas algo que ocurrió antes.
+- **Propuesta:** mantener el corte de 2002 como prueba principal y añadir (a) la inflación rezagada como interacción alternativa y (b) fechas de corte alternativas. Si se confirma, reformular H1 en términos de entorno de inflación baja.
+
+### 5. Cómo separar H1 de H2
+
+- **Qué se decide:** estimar las hipótesis juntas o por separado.
+- **Por qué importa:** la dolarización del crédito (constante) estuvo casi fija antes de 2002 (78%-82%) y bajó de 78% a cerca de 20% después. Su correlación con el tiempo es -0.98 y con el régimen de metas, -0.66. Una comparación antes/después no distingue cuál de las dos redujo el ERPT.
+- **Propuesta:** incluir a la vez las interacciones del choque con el régimen y con la dolarización, y repetir la prueba de H2 solo con datos desde 2002. Requiere ampliar `proyecciones_locales`, que hoy admite una sola interacción.
+- **Límite:** desde 2002 la dolarización sigue casi una tendencia, así que puede captar otros cambios graduales, como la credibilidad. Hay que decirlo en el paper.
+
+### 6. Qué se entiende por choque cambiario
+
+- **Qué se decide:** cómo identificar movimientos del tipo de cambio que no sean respuesta a otras variables.
+- **Por qué importa:** el tipo de cambio reacciona a precios externos, tasas y a la intervención del BCRP. Usar su variación directa puede confundir el traspaso con esas causas. `proyecciones_locales` toma como choque la columna que se le entregue.
+- **Propuesta:** como base, el choque del VAR recursivo (precios externos → actividad → tipo de cambio → IPM importado → IPM nacional → IPC). Como robustez, la variación del tipo de cambio con controles de precios externos y tasa interbancaria.
+
+### 7. Periodo de estimación
+
+- **Qué se decide:** fecha de inicio de la muestra.
+- **Por qué importa:** empezar en 2003, como el ejemplo del README, impide probar H1. Con las series actuales el inicio común es ene-1996 y deja 72 meses antes de las metas.
+- **Propuesta:** ene-1996 a la última fecha común, con la tasa interbancaria en lugar de la de referencia. Revisar los meses atípicos (p. ej., 2008-2009 y 2020-2021).
+
+### 8. Actividad económica
+
+- **Qué se decide:** qué variable de actividad usar y cómo desestacionalizarla.
+- **Por qué importa:** la serie desestacionalizada del BCRP empieza en 2003. Unirla con otra ajustada de distinto modo crearía un quiebre artificial cerca del cambio de régimen.
+- **Propuesta:** desestacionalizar `PN01770AM` completa con un solo método (X-13 o STL) y comparar con `PN01773AM` desde 2003.
+
+### 9. Aporte del proyecto
+
+- **Qué se decide:** en qué se diferencia de trabajos recientes sobre el Perú.
+- **Por qué importa:** hay un documento de trabajo del BCRP (WP 2026-018) con TVP-VAR para 1996-2024, otro (DT 2026-007) sobre asimetrías y uno de la PUCP (DT 510, 2022) con TVP-VAR-SV. Se acercan mucho a los métodos previstos y a H3.
+- **Propuesta:** leerlos primero y centrar el aporte en separar régimen de metas y dolarización a tipo de cambio constante. Por verificar si ya lo hacen.
+
+### 10. Referencia de McCarthy
+
+- **Qué se decide:** la tabla de metodología cita McCarthy (2000) y `referencias.bib` tiene la versión de 2007.
+- **Propuesta:** citar la de 2007, publicada en revista, después de contrastarla con la fuente.
 
 ## Equipo
 
