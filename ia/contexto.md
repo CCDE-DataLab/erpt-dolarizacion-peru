@@ -37,8 +37,8 @@ Códigos, unidades y cobertura consultados en BCRPData el 2026-12-29.
 | IPC Lima Metropolitana | BCRP/INEI | `PN38705PM` | índice dic-2021 = 100 | ene-1991 a nov-2026 | verificado |
 | IPC subyacente | BCRP | `PN38708PM` | índice dic-2021 = 100 | ene-1992 a nov-2026 | verificado |
 | IPM general | BCRP/INEI | `PN01286PM` | var. % mensual | feb-1992 a nov-2026 | verificado; solo para control de calidad |
-| IPM de productos importados (en soles) | INEI | no está en BCRPData | índice (bases 1990, 1994 y dic-2013) | desde ene-1992; ver "Cobertura del IPM por origen" | pendiente de recolectar |
-| IPM de productos nacionales | INEI | no está en BCRPData | índice (bases 1990, 1994 y dic-2013) | desde ene-1992; ver "Cobertura del IPM por origen" | pendiente de recolectar |
+| IPM de productos importados (en soles) | INEI | no está en BCRPData | índice (bases 1990, 1994 y dic-2013) | desde ene-1992; ver "Cobertura del IPM por origen" | recolectado 1996-1998 y dic-2013 a nov-2026; falta 1999-2013 |
+| IPM de productos nacionales | INEI | no está en BCRPData | índice (bases 1990, 1994 y dic-2013) | desde ene-1992; ver "Cobertura del IPM por origen" | recolectado 1996-1998 y dic-2013 a nov-2026; falta 1999-2013 |
 | Índice de precios de importaciones, **en dólares** | BCRP | `PN38919BM` | índice 2007 = 100 | ene-1996 a oct-2026 | verificado; control de precios externos |
 | Dolarización del crédito, tipo de cambio corriente | BCRP | `PN00511MM` | % | ene-1992 a nov-2026 | verificado |
 | Crédito en moneda nacional | BCRP | `PN00496MM` | millones S/ | usada desde ene-1996 | verificado |
@@ -88,11 +88,12 @@ Revisado el 2026-12-29. No se encontró una descarga única: la serie se arma co
 | dic-1998 a feb-1999 | índices por origen (base 1994) | 2 decimales | verificado (Lib0145 y Lib0146) |
 | feb-1997 a dic-2000 | variaciones por origen (base 1994); índices de nov-2000 y dic-2000 en otro cuadro | 1 decimal; índices con 2 | verificado en boletines de feb-1999 y dic-2000 |
 | 2001 a 2013 | boletines con variaciones por origen (base 1994) | por verificar | solo se vieron índices de contenido |
-| desde 2014 | índices por origen (base dic-2013) | 4 decimales | verificado en el boletín de ene-2025; faltan los demás meses |
+| dic-2013 a nov-2026 | índices por origen (base dic-2013) | 4 decimales | recolectado y verificado (8 boletines) |
 
 - **Ene-1996 y feb-1996:** el total por origen se calcula con los sectores. Importado = 0.08934 × agropecuario + 0.91066 × manufactura (pesos despejados de meses publicados). El nacional se despeja del índice general. El método reproduce los índices publicados de mar-1996.
 - **Control:** en ene-2025, 0.7592 × 134.8218 + 0.2408 × 119.5515 = 131.145, frente a un índice general de 131.1445.
-- **Orden de recolección:** 1996-1998, desde 2014 y, al final, 1999-2013 (el más laborioso).
+- **Archivos:** `data/interim/ipm_origen_1996_1998.csv` (base 1990; ene-1996 y feb-1996 calculados) y `data/interim/ipm_origen_2013_2026.csv` (base dic-2013, todo publicado). Cada fila incluye su fuente y el control contra el IPM general.
+- **Por recolectar:** ene-1999 a dic-2013 con base 1994. Dic-2013 se necesita también en esa base para el empalme.
 
 Fuentes: [LIB0170, 1992-1997](http://proyectos.inei.gob.pe/web/biblioineipub/bancopub/Est/LIB0170/N105/iecss021.htm) ·
 Lib0135: [nacionales](http://proyectos.inei.gob.pe/web/biblioineipub/bancopub/Est/Lib0135/ipm22.htm) e [importados](http://proyectos.inei.gob.pe/web/biblioineipub/bancopub/Est/Lib0135/ipm23.htm) ·
@@ -118,7 +119,7 @@ Propuestas, no acuerdos. Al decidir cada punto, pasarlo a "Decisiones tomadas" c
 - **Qué se decide:** ratificar el uso del IPM importado y el IPM nacional del INEI.
 - **Por qué importa:** define las dos primeras etapas del traspaso. El índice del BCRP está en dólares y el IPM general incluye importados.
 - **Propuesta:** ratificar. Winkelried también usa los índices mayoristas del INEI por origen.
-- **Riesgo:** hay datos desde antes de 1996, pero falta verificar 2001-2013 y los meses desde 2014. Además, la canasta cambia en ene-1999 con el empalme elegido. Si queda un vacío, acortar la muestra solo en los modelos con cadena de precios y mantener la muestra completa para el IPC.
+- **Riesgo:** hay datos desde antes de 1996, pero falta recolectar 1999-2013. Además, la canasta cambia en ene-1999 con el empalme elegido. Si queda un vacío, acortar la muestra solo en los modelos con cadena de precios y mantener la muestra completa para el IPC.
 
 ### 2. Qué dolarización usar
 
