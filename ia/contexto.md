@@ -37,8 +37,8 @@ Códigos, unidades y cobertura consultados en BCRPData el 2026-12-29.
 | IPC Lima Metropolitana | BCRP/INEI | `PN38705PM` | índice dic-2021 = 100 | ene-1991 a nov-2026 | verificado |
 | IPC subyacente | BCRP | `PN38708PM` | índice dic-2021 = 100 | ene-1992 a nov-2026 | verificado |
 | IPM general | BCRP/INEI | `PN01286PM` | var. % mensual | feb-1992 a nov-2026 | verificado; solo para control de calidad |
-| IPM de productos importados (en soles) | INEI | no está en BCRPData | índice (bases 1994 y dic-2013) | por verificar | pendiente de recolectar |
-| IPM de productos nacionales | INEI | no está en BCRPData | índice (bases 1994 y dic-2013) | por verificar | pendiente de recolectar |
+| IPM de productos importados (en soles) | INEI | no está en BCRPData | índice (bases 1990, 1994 y dic-2013) | desde ene-1992; ver "Cobertura del IPM por origen" | pendiente de recolectar |
+| IPM de productos nacionales | INEI | no está en BCRPData | índice (bases 1990, 1994 y dic-2013) | desde ene-1992; ver "Cobertura del IPM por origen" | pendiente de recolectar |
 | Índice de precios de importaciones, **en dólares** | BCRP | `PN38919BM` | índice 2007 = 100 | ene-1996 a oct-2026 | verificado; control de precios externos |
 | Dolarización del crédito, tipo de cambio corriente | BCRP | `PN00511MM` | % | ene-1992 a nov-2026 | verificado |
 | Crédito en moneda nacional | BCRP | `PN00496MM` | millones S/ | usada desde ene-1996 | verificado |
@@ -56,9 +56,12 @@ Catálogo: https://estadisticas.bcrp.gob.pe/estadisticas/series/
 - **Precios de importaciones.** `PN38919BM` está en dólares: valor FOB en US$ (`PN38718BM`) entre volumen (`PN38728BM`) reproduce su
   variación a 12 meses en 1997-2026 (358 meses; error medio 0.05 puntos; correlación 0.9998). En soles, el error medio es 5.24 puntos.
   No multiplicarlo por el tipo de cambio para medir la primera etapa: eso acerca el traspaso a 100% por construcción.
-- **IPM general.** Mezcla bienes nacionales e importados (75.92% y 24.08% de la canasta, base dic-2013; 78.33% y 21.67%, base 1994).
+- **IPM general.** Mezcla bienes nacionales e importados (75.92% y 24.08% de la canasta, base dic-2013; 78.33% y 21.67%, base 1994; 91.45% y 8.55%, base 1990, calculado).
   Usarlo después del IPM importado contaría dos veces los importados. BCRPData solo publica sus variaciones; al encadenarlas se
   recupera el índice oficial (dic-2021: 125.434, igual al que publica SUNAT).
+- **Cambio de canasta del IPM.** El peso de los importados pasa de 8.55% (base 1990) a 21.67% (base 1994). El empalme iguala niveles, no composición:
+  el cambio cae alrededor de 1997, antes de las metas de inflación, y podría confundirse con un cambio en el ERPT.
+- **Redondeo del IPM por origen.** Los cuadros de variaciones de 1997-2000 tienen un solo decimal. Preferir los números índice y usar las variaciones solo como control.
 - **Dolarización.** `PN00511MM` usa el tipo de cambio corriente. En octubre de 2021 bajó 0.82 puntos, pero solo 0.15 a tipo de cambio constante.
   Versión constante: `100 × (1 − PN00496MM / PN00505MM)`.
 - **Tasa de referencia y PBI desestacionalizado.** Empiezan en 2003: no sirven para comparar con el periodo previo a 2002.
@@ -66,12 +69,34 @@ Catálogo: https://estadisticas.bcrp.gob.pe/estadisticas/series/
 ### Construcción de los precios mayoristas
 
 1. Recolectar del INEI el IPM de origen nacional y el de origen importado, sin modificarlos, en `data/raw/`.
-2. Empalmar en dic-2013: multiplicar la base 1994 por (índice nuevo de dic-2013 / índice antiguo de dic-2013). Conserva las variaciones de cada tramo.
-3. Comprobar desde 2014 (índices dic-2013 = 100): `0.7592 × nacional + 0.2408 × importado ≈ IPM general`.
+2. Empalmar las tres bases (1990, 1994 y dic-2013): multiplicar la serie antigua por (índice nuevo / índice antiguo) en un mes común. Conserva las variaciones de cada tramo. De la base 1994 a la nueva, el mes común es dic-2013; de la 1990 a la 1994, un mes desde feb-1997 (por definir).
+3. Comprobar cada mes contra el IPM general de la misma base: `w_nac × nacional + w_imp × importado ≈ general`. Pesos: 0.9145 y 0.0855 (1990, calculados); 0.7833 y 0.2167 (1994); 0.7592 y 0.2408 (dic-2013).
 4. Transformar a log × 100 (proyecciones locales) o a variación mensual (VAR).
 5. Cadena: tipo de cambio → IPM importado → IPM nacional → IPC.
 
 Si solo se consigue el IPM importado, despejar el nacional con la fórmula del paso 3 y los pesos de cada base.
+
+### Cobertura del IPM por origen
+
+Revisado el 2026-12-29. No se encontró una descarga única: la serie se arma con boletines del INEI.
+
+| Periodo | Qué hay | Precisión | Estado |
+|---|---|---|---|
+| ene-1992 a may-1997 | índice general y sectores por origen, sin total por origen (base 1990) | 4 decimales | verificado (LIB0170) |
+| mar-1996 a mar-1998 | índices de productos nacionales e importados (base 1990) | 4 decimales | verificado (Lib0135) |
+| feb-1997 a dic-2000 | variaciones por origen (base 1994); índices de nov-2000 y dic-2000 en otro cuadro | 1 decimal; índices con 2 | verificado en boletines de feb-1999 y dic-2000 |
+| 2001 a 2013 | boletines con variaciones por origen (base 1994) | por verificar | solo se vieron índices de contenido |
+| desde 2014 | índices por origen (base dic-2013) | 4 decimales | verificado en el boletín de ene-2025; faltan los demás meses |
+
+- **Ene-1996 y feb-1996:** el total por origen se calcula con los sectores. Importado = 0.08934 × agropecuario + 0.91066 × manufactura (pesos despejados de meses publicados). El nacional se despeja del índice general. El método reproduce los índices publicados de mar-1996.
+- **Control:** en ene-2025, 0.7592 × 134.8218 + 0.2408 × 119.5515 = 131.145, frente a un índice general de 131.1445.
+- **Orden de recolección:** 1996-1998, desde 2014 y, al final, 1999-2013 (el más laborioso).
+
+Fuentes: [LIB0170, 1992-1997](http://proyectos.inei.gob.pe/web/biblioineipub/bancopub/Est/LIB0170/N105/iecss021.htm) ·
+Lib0135: [nacionales](http://proyectos.inei.gob.pe/web/biblioineipub/bancopub/Est/Lib0135/ipm22.htm) e [importados](http://proyectos.inei.gob.pe/web/biblioineipub/bancopub/Est/Lib0135/ipm23.htm) ·
+Lib0146: [nacionales](http://proyectos.inei.gob.pe/web/biblioineipub/bancopub/Est/Lib0146/ipm22.htm) e [importados](http://proyectos.inei.gob.pe/web/biblioineipub/bancopub/Est/Lib0146/ipm23.htm) ·
+[Boletín dic-2000](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib0401/Libro.pdf) ·
+[Boletín ene-2025](https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1728/Libro58.pdf)
 
 ## Decisiones tomadas
 
@@ -88,7 +113,7 @@ Propuestas, no acuerdos. Al decidir cada punto, pasarlo a "Decisiones tomadas" c
 - **Qué se decide:** ratificar el uso del IPM importado y el IPM nacional del INEI.
 - **Por qué importa:** define las dos primeras etapas del traspaso. El índice del BCRP está en dólares y el IPM general incluye importados.
 - **Propuesta:** ratificar. Winkelried también usa los índices mayoristas del INEI por origen.
-- **Riesgo:** falta confirmar que ambas series estén disponibles desde 1996. Si no lo están, acortar la muestra solo en los modelos con cadena de precios y mantener la muestra completa para el IPC.
+- **Riesgo:** hay datos desde antes de 1996, pero falta verificar 2001-2013 y los meses desde 2014. Además, la canasta cambia alrededor de 1997. Si queda un vacío, acortar la muestra solo en los modelos con cadena de precios y mantener la muestra completa para el IPC.
 
 ### 2. Qué dolarización usar
 
@@ -126,7 +151,8 @@ Propuestas, no acuerdos. Al decidir cada punto, pasarlo a "Decisiones tomadas" c
 
 - **Qué se decide:** fecha de inicio de la muestra.
 - **Por qué importa:** empezar en 2003, como el ejemplo del README, impide probar H1. Con las series actuales el inicio común es ene-1996 y deja 72 meses antes de las metas.
-- **Propuesta:** ene-1996 a la última fecha común, con la tasa interbancaria en lugar de la de referencia. Revisar los meses atípicos (p. ej., 2008-2009 y 2020-2021).
+- **Pregunta adicional:** empezar en ene-1996 o en feb-1997, cuando ya hay variaciones del IPM por origen con base 1994 y se evita el cambio de canasta.
+- **Propuesta:** ene-1996 a la última fecha común como muestra principal y desde feb-1997 como robustez, con la tasa interbancaria en lugar de la de referencia. Revisar los meses atípicos (p. ej., 2008-2009 y 2020-2021).
 
 ### 8. Actividad económica
 
