@@ -51,8 +51,11 @@ Códigos, unidades y cobertura consultados en BCRPData el 2026-12-29.
 
 Catálogo: https://estadisticas.bcrp.gob.pe/estadisticas/series/
 
+**Datos descargados:** `data/raw/bcrp_mensual.csv` reúne las 14 series del BCRP de esta tabla, de ene-1995 a nov-2026, con los valores tal como los entrega la API el 2026-12-29 (una columna por código; vacío = sin dato). `data/raw/bcrp_mensual_revision.xlsx` es una copia para revisar en Excel; para estimar, usar el CSV.
+
 ### Advertencias sobre los datos
 
+- **Orden de las series en la API del BCRP.** Si se piden varios códigos juntos, la API los devuelve en orden alfabético, no en el orden pedido. Hasta el 2026-12-29, `descargar_bcrp` no lo tenía en cuenta y podía rotular mal las columnas; ahora consulta cada código por separado. Si se descargaron varias series juntas con la versión anterior, hay que repetir la descarga.
 - **Precios de importaciones.** `PN38919BM` está en dólares: valor FOB en US$ (`PN38718BM`) entre volumen (`PN38728BM`) reproduce su
   variación a 12 meses en 1997-2026 (358 meses; error medio 0.05 puntos; correlación 0.9998). En soles, el error medio es 5.24 puntos.
   No multiplicarlo por el tipo de cambio para medir la primera etapa: eso acerca el traspaso a 100% por construcción.
