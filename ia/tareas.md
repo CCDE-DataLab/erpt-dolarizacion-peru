@@ -16,7 +16,8 @@ Formato: `- [ ] tarea — responsable — fecha límite`. Marca con `[x]` al ter
 
 ## Semana 2 (tentativo): datos
 
-- [ ] Descargar series del BCRP a `data/raw/` con `src/erpt/datos.py`, comprobando que cada columna corresponda a su código
+- [ ] Probar `descargar_bcrp` corregida contra la API real en una laptop con Python (hasta ahora se probó con datos simulados) — por asignar
+- [ ] Repetir cualquier descarga de varias series hecha con la versión anterior de `descargar_bcrp`, si existe — Piero
 - [ ] Construir la dolarización del crédito a tipo de cambio constante — por asignar
 - [ ] Limpieza, desestacionalización y transformaciones a `data/processed/`
 - [ ] Gráficos descriptivos: tipo de cambio, inflación, dolarización
@@ -39,3 +40,5 @@ Formato: `- [ ] tarea — responsable — fecha límite`. Marca con `[x]` al ter
 - [x] Recolectar, revisar y subir el IPM por origen de dic-2013 a nov-2026 a `data/interim/ipm_origen_2013_2026.csv` (2026-12-29)
 - [x] Recolectar, revisar y subir el IPM por origen de dic-1998 a dic-2013 a `data/interim/ipm_origen_1998_2013.csv` (2026-12-29)
 - [x] Empalmar el IPM por origen (ene-1996 a nov-2026), revisarlo y subirlo a `data/processed/ipm_origen_empalmado.csv`, con el script `src/erpt/ipm.py` (2026-12-29)
+- [x] Descargar, revisar y subir las 14 series mensuales del BCRP a `data/raw/bcrp_mensual.csv` (2026-12-29)
+- [x] Corregir en `src/erpt/datos.py` el orden de las columnas al descargar varias series (2026-12-29)
