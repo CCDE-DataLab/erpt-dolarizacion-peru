@@ -43,6 +43,7 @@ Códigos, unidades y cobertura consultados en BCRPData el 2026-12-29.
 | Dolarización del crédito, tipo de cambio corriente | BCRP | `PN00511MM` | % | ene-1992 a nov-2026 | verificado |
 | Crédito en moneda nacional | BCRP | `PN00496MM` | millones S/ | usada desde ene-1996 | verificado |
 | Crédito total a tipo de cambio constante | BCRP | `PN00505MM` | millones S/ | usada desde ene-1996 | verificado |
+| Dolarización del crédito, tipo de cambio constante | cálculo propio con BCRP | `PN00496MM` y `PN00505MM` | % | ene-1995 a nov-2026 | listo, en `data/processed/dolarizacion_credito.csv` |
 | Dolarización de la liquidez, tipo de cambio corriente | BCRP | `PN00025MM` | % | ene-1992 a nov-2026 | verificado |
 | Tasa interbancaria en soles | BCRP | `PN07819NM` | % anual | oct-1995 a nov-2026 | verificado |
 | Tasa de referencia | BCRP | `PD04722MM` | % anual | sep-2003 a dic-2026 | verificado |
@@ -67,6 +68,9 @@ Catálogo: https://estadisticas.bcrp.gob.pe/estadisticas/series/
 - **Redondeo del IPM por origen.** Los cuadros de variaciones de 1997-2000 tienen un solo decimal. Preferir los números índice y usar las variaciones solo como control.
 - **Dolarización.** `PN00511MM` usa el tipo de cambio corriente. En octubre de 2021 bajó 0.82 puntos, pero solo 0.15 a tipo de cambio constante.
   Versión constante: `100 × (1 − PN00496MM / PN00505MM)`.
+  Serie: `data/processed/dolarizacion_credito.csv` (corriente y constante, 383 meses). Se genera con `python -m src.erpt.dolarizacion`, que también dibuja la figura en `resultados/figuras/`.
+- **Base de la dolarización constante.** El BCRP usa un solo tipo de cambio para toda la serie, cerca de 3.36 soles por dólar (fin de dic-2025), despejado de los datos. El nivel depende de esa base: ene-1996 es 78% con 3.36 y sería 71% con 2.35. La trayectoria casi no cambia (correlación de 0.998). Indicar la base en el paper.
+- **Actualización de la dolarización.** El BCRP renueva esa base cada año y recalcula la serie. Descargar siempre juntas `PN00496MM` y `PN00505MM`; el script se detiene si no son coherentes.
 - **Tasa de referencia y PBI desestacionalizado.** Empiezan en 2003: no sirven para comparar con el periodo previo a 2002.
 
 ### Construcción de los precios mayoristas
