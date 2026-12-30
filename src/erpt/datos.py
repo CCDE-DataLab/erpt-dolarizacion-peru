@@ -42,19 +42,23 @@ def descargar_bcrp(codigos: str | list[str], inicio: str, fin: str, timeout: int
     """
     if isinstance(codigos, str):
         codigos = [codigos]
-    url = f"{URL_BASE}/{'-'.join(codigos)}/json/{inicio}/{fin}"
-    resp = requests.get(url, timeout=timeout)
-    resp.raise_for_status()
-    datos = resp.json()
 
-    nombres = [s["name"] for s in datos["config"]["series"]]
-    filas = []
-    for p in datos["periods"]:
-        valores = [pd.to_numeric(v, errors="coerce") for v in p["values"]]
-        filas.append([_fecha_mensual(p["name"]), *valores])
+    # Una consulta por código: si se piden varios juntos, la API los devuelve
+    # en orden alfabético y no en el orden pedido, y las columnas quedarían mal rotuladas.
+    columnas, nombres = [], {}
+    for codigo in codigos:
+        resp = requests.get(f"{URL_BASE}/{codigo}/json/{inicio}/{fin}", timeout=timeout)
+        resp.raise_for_status()
+        datos = resp.json()
+        if len(datos["config"]["series"]) != 1:
+            raise ValueError(f"Se esperaba una sola serie para {codigo}.")
+        nombres[codigo] = datos["config"]["series"][0]["name"]
+        valores = {_fecha_mensual(p["name"]): p["values"][0] for p in datos["periods"]}
+        columnas.append(pd.to_numeric(pd.Series(valores, name=codigo), errors="coerce"))
 
-    df = pd.DataFrame(filas, columns=["fecha", *codigos]).set_index("fecha")
-    df.attrs["nombres"] = dict(zip(codigos, nombres))
+    df = pd.concat(columnas, axis=1).sort_index()
+    df.index.name = "fecha"
+    df.attrs["nombres"] = nombres
     return df
 
 
