@@ -51,7 +51,7 @@ Códigos, unidades y cobertura consultados en BCRPData el 2026-12-29.
 
 Catálogo: https://estadisticas.bcrp.gob.pe/estadisticas/series/
 
-**Datos descargados:** `data/raw/bcrp_mensual.csv` reúne las 14 series del BCRP de esta tabla, de ene-1995 a nov-2026, con los valores tal como los entrega la API el 2026-12-29 (una columna por código; vacío = sin dato). `data/raw/bcrp_mensual_revision.xlsx` es una copia para revisar en Excel; para estimar, usar el CSV.
+**Datos descargados:** `data/raw/bcrp_mensual.csv` reúne las 14 series del BCRP de esta tabla, de ene-1995 a nov-2026, con los valores tal como los entrega la API el 2026-12-29 (una columna por código; vacío = sin dato).
 
 ### Advertencias sobre los datos
 
